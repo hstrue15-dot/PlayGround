@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#070a12" />
+  <title>FULL COURT — 1v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="app">
+    <canvas id="court"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Full Court home"><span class="brand-mark">F</span><span>FULL<span class="brand-light">COURT</span></span><i>01</i></a>
+      <div class="game-label"><span class="live-dot"></span> BLACKTOP / 1V1 <span class="divider">—</span> <span id="game-clock">24.0</span></div>
+      <div class="speed-control" aria-label="Game speed">
+        <span class="speed-caption">PACE</span>
+        <button data-speed="super" title="Super slow motion">¼×</button>
+        <button class="active" data-speed="slow" title="Slow motion">½×</button>
+        <button data-speed="normal" title="Normal speed">1×</button>
+      </div>
+    </header>
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card player-score"><span class="team-name">YOU <b>·</b> THE CREATOR</span><strong id="score-you">00</strong><small>CHECK UP</small></div>
+      <div class="score-center"><span>FIRST TO</span><b>11</b><i>·</i><span id="shot-clock">24</span></div>
+      <div class="score-card rival-score"><span class="team-name">CPU <b>·</b> THE LOCK</span><strong id="score-cpu">00</strong><small>POSSESSION</small></div>
+    </section>
+    <div class="shot-feedback" id="feedback"><span class="feedback-line"></span><span id="feedback-text">GREEN RELEASE</span><span class="feedback-line"></span></div>
+    <div class="combo" id="combo"><span class="combo-count">×<b id="combo-count">0</b></span><span class="combo-label">COMBO</span></div>
+    <div class="move-callout" id="move-callout"><span class="move-icon">↗</span><span id="move-name">CROSSOVER</span></div>
+    <div class="instructions" id="instructions"><span class="keycap">SWIPE</span> BREAK HIS ANKLES <span class="instruction-dot">·</span> <span class="keycap">↓ HOLD / ↑ RELEASE</span> RHYTHM SHOT</div>
+    <div class="shot-meter" id="shot-meter"><div class="meter-label"><span>RELEASE WINDOW</span><b id="meter-state">HOLD</b></div><div class="meter-track"><div class="meter-green"></div><div class="meter-fill" id="meter-fill"></div><div class="meter-mark"></div></div></div>
+    <div class="controls-hint"><span>WASD</span> MOVE <i>·</i> <span>SPACE</span> SHOOT <i>·</i> <span>R</span> RESET</div>
+    <div class="left-controls">
+      <div class="joystick" id="joystick"><div class="joy-ring"></div><div class="joy-stick" id="joy-stick"><span></span></div></div>
+      <div class="joystick-label">MOVE <span>·</span> RUN AT EDGE</div>
+    </div>
+    <div class="right-zone" id="right-zone" aria-label="Swipe here to dribble and shoot"></div>
+    <div class="swipe-tip" id="swipe-tip"><span class="swipe-arrow">↔</span><span>SWIPE TO<br><b>CREATE SPACE</b></span></div>
+    <button class="sound-toggle" id="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    <div class="toast" id="toast"></div>
+    <div class="start-screen" id="start-screen">
+      <div class="start-kicker"><span class="live-dot"></span> YOUR COURT. YOUR MOMENT.</div>
+      <h1>BREAK<br><em>THE GAME.</em></h1>
+      <p>Every move has a counter. Every shot has a moment.<br>Find both. Own the court.</p>
+      <div class="start-controls"><span>DRIBBLE <b>SWIPE</b></span><span>SHOOT <b>↓ HOLD · ↑ RELEASE</b></span><span>MOVE <b>WASD / STICK</b></span></div>
+      <button id="play-button">TAKE THE COURT <span>↗</span></button>
+      <small>1V1 TRAINING RUN <i>·</i> FIRST TO 11</small>
+    </div>
+    <div class="end-screen hidden" id="end-screen"><span class="end-kicker">RUN COMPLETE</span><h2 id="end-title">COURT IS YOURS.</h2><p id="end-copy">The crowd remembers.</p><button id="rematch-button">RUN IT BACK <span>↻</span></button></div>
+    <div class="court-credit">NO SHORTCUTS. JUST BUCKETS. <span>— FC LABS</span></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
